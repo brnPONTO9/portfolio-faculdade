@@ -1,0 +1,342 @@
+/* 1. Reset e Variáveis Globais */
+
+:root {
+    --cor-fundo: #050816;
+    --cor-fundo-gradiente: radial-gradient(circle at top, #3b82f6 0, #050816 40%, #020617 100%);
+    --cor-container: rgba(15, 23, 42, 0.92);
+    --cor-borda-container: rgba(56, 189, 248, 0.4);
+
+    --cor-texto-primario: #e5e7eb;
+    --cor-texto-secundario: #9ca3af;
+
+    --cor-acento: #38bdf8;
+    --cor-acento-hover: #0ea5e9;
+    --cor-acento-soft: rgba(56, 189, 248, 0.15);
+
+    --cor-input-borda: #1f2933;
+    --cor-input-fundo: rgba(15, 23, 42, 0.9);
+
+    --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+    --radius-lg: 18px;
+    --transition-default: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Body – fundo com gradiente e leve glow */
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cor-fundo-gradiente);
+    color: var(--cor-texto-primario);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* 3. Container – card moderno / glassmorphism leve */
+
+.container {
+    width: 100%;
+    max-width: 620px;
+    background: var(--cor-container);
+    padding: 32px 28px 26px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--cor-borda-container);
+    position: relative;
+    overflow: hidden;
+}
+
+/* brilho decorativo no fundo do card */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: -120px;
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 55%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* garantindo que o conteúdo fique acima do efeito */
+.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 4. Cabeçalho / Perfil */
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.perfil__foto {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    border: 2px solid var(--cor-acento-soft);
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    transform: translateY(0);
+    transition: transform var(--transition-default), box-shadow var(--transition-default), border-color var(--transition-default);
+}
+
+.perfil__foto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.95);
+    border-color: var(--cor-acento);
+}
+
+.perfil__texto h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+}
+
+.perfil__texto p {
+    font-size: 0.95rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* 5. Seção de Contato */
+
+.contact-form-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.contact-intro {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 1.8rem;
+    font-size: 0.95rem;
+}
+
+.contact-form-section {
+    margin-top: 8px;
+}
+
+/* 6. Formulário */
+
+.form-group {
+    margin-bottom: 1.4rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--cor-texto-secundario);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 0.9rem;
+    background-color: var(--cor-input-fundo);
+    border: 1px solid var(--cor-input-borda);
+    border-radius: 10px;
+    color: var(--cor-texto-primario);
+    font-size: 0.95rem;
+    outline: none;
+    transition:
+        border-color var(--transition-default),
+        box-shadow var(--transition-default),
+        background-color var(--transition-default),
+        transform var(--transition-default);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(148, 163, 184, 0.7);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--cor-acento);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    background-color: rgba(15, 23, 42, 0.95);
+    transform: translateY(-1px);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* 7. Botão – estilo pill e animação sutil */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 0.3rem;
+    background: linear-gradient(135deg, var(--cor-acento), #6366f1);
+    color: var(--cor-texto-primario);
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    transition:
+        transform var(--transition-default),
+        box-shadow var(--transition-default),
+        filter var(--transition-default),
+        background-position 0.35s ease-out;
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.55);
+    filter: brightness(1.03);
+    background-position: 100% 50%;
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.9);
+}
+
+/* 8. Rodapé */
+
+.rodape {
+    margin-top: 26px;
+    font-size: 0.78rem;
+    color: var(--cor-texto-secundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.rodape p {
+    opacity: 0.8;
+}
+
+/* link "Voltar para Links" */
+
+.nav-link {
+    color: var(--cor-acento);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    transition:
+        background-color var(--transition-default),
+        color var(--transition-default),
+        transform var(--transition-default),
+        box-shadow var(--transition-default);
+}
+
+.nav-link:hover {
+    background-color: rgba(56, 189, 248, 0.1);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.9);
+    transform: translateY(-1px);
+}
+
+/* 9. Classe de Acessibilidade */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* 10. Responsividade */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 18px 20px;
+        border-radius: 14px;
+    }
+
+    .perfil {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .perfil__texto h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* 🔥  BOTÕES DO INDEX – ESTILO MODERNO / NEON SOFT  */
+
+.links {
+    margin-top: 30px;
+}
+
+.links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.links li {
+    margin-bottom: 14px;
+}
+
+.links a {
+    display: block;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .3px;
+    color: var(--cor-texto-primario);
+    text-decoration: none;
+
+    background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(99,102,241,0.18));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.35s ease;
+}
+
+/* Hover bonito */
+.links a:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-acento);
+    background: linear-gradient(135deg, rgba(56,189,248,0.35), rgba(99,102,241,0.35));
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+}
+
+/* Clique */
+.links a:active {
+    transform: translateY(0px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
